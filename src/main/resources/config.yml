@@ -1,0 +1,9 @@
+# Team names are scoreboard team IDs, not display names.
+red-team: red
+yellow-team: yellow
+
+# Glow is disabled when the plugin first starts.
+glow-enabled: false
+
+minimum-view-distance: 2
+maximum-view-distance: 32
