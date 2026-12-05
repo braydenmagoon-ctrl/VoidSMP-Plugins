@@ -1,0 +1,15 @@
+name: VoidVisuals
+version: 1.0.0
+main: net.voidsmp.visuals.VoidVisuals
+api-version: '1.21'
+description: Per-player view distance and toggleable team glow for Void SMP.
+author: Void SMP
+commands:
+  voidvisuals:
+    description: Configure Void SMP visibility settings.
+    usage: /voidvisuals <distance|glow|reload>
+    aliases: [vv]
+permissions:
+  voidvisuals.admin:
+    description: Allows use of all VoidVisuals commands.
+    default: op
