@@ -80,6 +80,7 @@ public final class VoidVoiceAddon extends JavaPlugin implements CommandExecutor 
             String html = Files.readString(indexFile.toPath(), StandardCharsets.UTF_8);
             if (html.contains(HTML_MARKER)) {
                 html = html.replace("css/voidvoice.css?v=1.0.0", "css/voidvoice.css?v=1.1.0");
+                Files.writeString(indexFile.toPath(), html, StandardCharsets.UTF_8);
             }
             if (!html.contains(HTML_MARKER)) {
                 File backup = new File(webDirectory, "index.html.voidvoice-backup");
