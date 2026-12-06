@@ -1,0 +1,12 @@
+# Proxcord Free - Void SMP fix
+proximity:
+  range: 15
+  scan-interval-ticks: 20
+
+discord:
+  guild-id: "000000000000000000"
+  near-channel-id: "000000000000000000"
+  global-channel-id: "000000000000000000"
+
+# "global" or "proximity"
+voice-mode: "proximity"
