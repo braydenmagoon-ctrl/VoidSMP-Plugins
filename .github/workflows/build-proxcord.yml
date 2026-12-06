@@ -1,0 +1,36 @@
+name: Build Proxcord Void Fix
+
+on:
+  push:
+    branches: [ "proxcord-fix" ]
+    paths:
+      - "proxcord-fixed/**"
+      - ".github/workflows/build-proxcord.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Build Proxcord
+        run: mvn --batch-mode --no-transfer-progress -f proxcord-fixed/pom.xml clean package
+
+      - name: Upload fixed plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Proxcord-Void-Fix
+          path: proxcord-fixed/target/proxcord-free-voidfix.jar
+          if-no-files-found: error
