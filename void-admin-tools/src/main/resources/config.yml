@@ -1,0 +1,12 @@
+# Creator combat-health preset.
+# Strength level 3 means Strength III. Resistance level 1 means Resistance I.
+creator-health:
+  duration-seconds: 600
+  strength-level: 3
+  resistance-level: 1
+  show-particles: false
+  show-icon: true
+
+# UUIDs of players whose inventories are locked.
+# Managed automatically by /freeze and /unfreeze. Do not edit while server is running.
+locked-players: []
