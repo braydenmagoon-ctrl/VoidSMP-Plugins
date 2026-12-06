@@ -126,7 +126,8 @@ public final class VoidAdminTools extends JavaPlugin implements Listener {
         int durationSeconds = Math.max(1, getConfig().getInt("creator-health.duration-seconds", 600));
         int strengthLevel = Math.max(1, getConfig().getInt("creator-health.strength-level", 3));
         int resistanceLevel = Math.max(1, getConfig().getInt("creator-health.resistance-level", 1));
-        int durationTicks = Math.min(Integer.MAX_VALUE, durationSeconds * 20);
+        long durationTicksLong = (long) durationSeconds * 20L;
+        int durationTicks = (int) Math.min(Integer.MAX_VALUE, durationTicksLong);
         boolean particles = getConfig().getBoolean("creator-health.show-particles", false);
         boolean icon = getConfig().getBoolean("creator-health.show-icon", true);
 
