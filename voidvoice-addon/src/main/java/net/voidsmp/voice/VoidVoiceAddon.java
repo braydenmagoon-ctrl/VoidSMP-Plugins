@@ -78,14 +78,14 @@ public final class VoidVoiceAddon extends JavaPlugin implements CommandExecutor 
             }
 
             String html = Files.readString(indexFile.toPath(), StandardCharsets.UTF_8);
-            if (!html.contains(HTML_MARKER)) {
+            if (html.contains(HTML_MARKER)) {\n                html = html.replace("css/voidvoice.css?v=1.0.0", "css/voidvoice.css?v=1.1.0");\n            }\n            if (!html.contains(HTML_MARKER)) {
                 File backup = new File(webDirectory, "index.html.voidvoice-backup");
                 if (!backup.exists()) {
                     Files.copy(indexFile.toPath(), backup.toPath());
                 }
 
                 String title = "<title>Simple Voice Chat Web</title>";
-                html = html.replace(title, "<title>VOID SMP | Proximity Voice</title>");
+                html = html.replace(title, "<title>VOID SMP | Void Voice</title>");
 
                 String injection = HTML_MARKER
                         + System.lineSeparator()
