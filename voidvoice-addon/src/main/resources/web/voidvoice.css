@@ -1,0 +1,375 @@
+/*
+ * VOID SMP — SimpleVoice-Geyser theme
+ * This stylesheet only changes the appearance of the existing SVG page.
+ * SimpleVoice-Geyser continues to handle login, WebSocket audio and proximity groups.
+ */
+
+:root {
+    color-scheme: dark;
+    --void-bg: #080912;
+    --void-panel: rgba(17, 19, 36, 0.97);
+    --void-panel-soft: rgba(24, 25, 47, 0.94);
+    --void-purple: #8b5cf6;
+    --void-purple-light: #b49aff;
+    --void-border: rgba(157, 129, 255, 0.32);
+    --void-text: #f5f2ff;
+    --void-muted: #b8b2d0;
+    --void-green: #41d69a;
+    --void-red: #ff6b81;
+}
+
+html {
+    min-height: 100%;
+    background: var(--void-bg);
+}
+
+body,
+body.mcDirtBackground {
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    color: var(--void-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 50% -20%, rgba(112, 75, 210, 0.28), transparent 58%),
+        radial-gradient(ellipse at 100% 100%, rgba(69, 48, 135, 0.12), transparent 45%),
+        var(--void-bg) !important;
+    background-image:
+        radial-gradient(ellipse at 50% -20%, rgba(112, 75, 210, 0.28), transparent 58%),
+        radial-gradient(ellipse at 100% 100%, rgba(69, 48, 135, 0.12), transparent 45%) !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-attachment: fixed;
+}
+
+main {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: calc(100vh - 60px);
+    padding: 30px 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mainContainer.mcContainerStyle {
+    box-sizing: border-box;
+    position: relative;
+    width: min(760px, calc(100vw - 24px));
+    max-width: 760px;
+    padding: 0 0 18px;
+    overflow: hidden;
+    color: var(--void-text);
+    background: var(--void-panel) !important;
+    border: 1px solid var(--void-border) !important;
+    border-radius: 20px;
+    box-shadow:
+        0 26px 90px rgba(0, 0, 0, 0.55),
+        0 0 45px rgba(111, 75, 210, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    clip-path: none !important;
+}
+
+.mainContainer.mcContainerStyle::before {
+    content: "VOID SMP  /  PROXIMITY VOICE";
+    display: block;
+    padding: 26px 24px 22px;
+    color: #ffffff;
+    background:
+        linear-gradient(115deg, rgba(106, 69, 201, 0.30), transparent 68%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent);
+    border-bottom: 1px solid var(--void-border);
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    line-height: 1.25;
+    text-align: left;
+    text-shadow: 0 0 24px rgba(148, 112, 255, 0.38);
+}
+
+.joinSec {
+    padding: 22px 24px 18px !important;
+    text-align: left !important;
+}
+
+.joinLabel {
+    margin: 0 0 10px;
+    color: var(--void-purple-light) !important;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.joinForm {
+    width: 100%;
+    margin: 12px 0 0 !important;
+    gap: 14px !important;
+}
+
+.joinFormLabel,
+.mcTextStyle1,
+.mcTextStyle2,
+.connectedSec,
+.statusLabel {
+    color: var(--void-text) !important;
+    text-shadow: none !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+
+.joinFormLabel {
+    padding: 0 0 6px !important;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--void-muted) !important;
+}
+
+.usernameContainer,
+.passwordContainer,
+.micContainer,
+.speakerContainer {
+    align-items: stretch;
+}
+
+.usernameInput,
+.passwordInput,
+.mcTextboxStyle,
+.mcTextboxStyle:hover,
+.mcTextboxStyle:focus,
+.mcButtonStyle .mcButtonStyleInner,
+.mcCheckboxStyle .mcCheckboxStyleInner {
+    box-sizing: border-box;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    text-shadow: none !important;
+}
+
+.usernameInput,
+.passwordInput,
+.mcTextboxStyle {
+    min-height: 44px;
+    color: var(--void-text) !important;
+    background: #0c0e1b !important;
+    border: 1px solid rgba(157, 129, 255, 0.25) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+    padding: 10px 12px !important;
+    image-rendering: auto !important;
+    cursor: text;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.usernameInput:focus,
+.passwordInput:focus,
+.mcTextboxStyle:focus,
+.mcButtonStyle .mcButtonStyleInner:focus-visible {
+    outline: none;
+    border-color: var(--void-purple-light) !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18) !important;
+}
+
+.micSelect,
+.speakerSelect {
+    width: 100%;
+}
+
+.micSelect .mcButtonStyleInner,
+.speakerSelect .mcButtonStyleInner,
+.connectedSec select.mcButtonStyleInner {
+    width: 100%;
+    min-height: 42px;
+    color: var(--void-text) !important;
+    background: #0c0e1b !important;
+    border: 1px solid rgba(157, 129, 255, 0.25) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    padding: 8px 12px !important;
+    image-rendering: auto !important;
+}
+
+.mcButtonStyle,
+.mcIconButtonStyle {
+    height: auto !important;
+    overflow: visible !important;
+    background: transparent !important;
+}
+
+.mcButtonStyle .mcButtonStyleInner,
+.mcIconButtonStyle .mcIconButtonStyleInner {
+    min-height: 42px;
+    padding: 10px 16px !important;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #7650dc, #5c35b8) !important;
+    border: 1px solid rgba(188, 164, 255, 0.28) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 5px 18px rgba(70, 42, 145, 0.25) !important;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.015em;
+    text-shadow: none !important;
+    image-rendering: auto !important;
+    transition: filter 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.mcButtonStyle:hover .mcButtonStyleInner,
+.mcIconButtonStyle:hover .mcIconButtonStyleInner {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(70, 42, 145, 0.36) !important;
+}
+
+.mcButtonStyle:active .mcButtonStyleInner,
+.mcIconButtonStyle:active .mcIconButtonStyleInner {
+    transform: translateY(0);
+    filter: brightness(0.96);
+}
+
+.joinBtnContainer {
+    flex: 0 0 min(190px, 42%);
+}
+
+.joinBtnContainer .mcButtonStyleInner {
+    width: 100%;
+    min-height: 46px;
+}
+
+.statusLabel {
+    align-self: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.statusLabel.connected {
+    color: var(--void-green) !important;
+}
+
+.statusLabel.disconnected {
+    color: var(--void-red) !important;
+}
+
+.connectedSec {
+    padding: 8px 24px 20px !important;
+}
+
+.connectedSec .flexRowContainer {
+    gap: 12px;
+}
+
+.mcTextviewStyle {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-height: 125px;
+    max-height: 220px;
+    padding: 12px !important;
+    color: var(--void-muted) !important;
+    background: #090b16 !important;
+    border: 1px solid rgba(157, 129, 255, 0.20);
+    border-radius: 10px;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.28) !important;
+    image-rendering: auto !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+
+#chatInput {
+    min-width: 0;
+}
+
+.messageBtnContainer {
+    flex: 0 0 auto;
+}
+
+.micActivityIndicator {
+    width: 18px;
+    height: 18px;
+    filter: grayscale(1) opacity(0.72);
+}
+
+.micActivityIndicator.active {
+    filter: none;
+    drop-shadow: 0 0 8px rgba(65, 214, 154, 0.6);
+}
+
+.pttFullscreenSec.mcDirtBackground {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 20px;
+    background: #080912 !important;
+}
+
+.pttFullscreenSec .mcButtonStyleInner {
+    min-height: 64px;
+    font-size: 18px;
+}
+
+.alertOverlayInner {
+    color: var(--void-text);
+    background: var(--void-panel-soft);
+    border: 1px solid var(--void-border);
+    border-radius: 12px;
+}
+
+footer {
+    box-sizing: border-box;
+    width: 100%;
+    justify-content: center;
+    gap: 18px !important;
+    padding: 12px 18px 18px !important;
+    color: var(--void-muted);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    opacity: 0.76;
+}
+
+footer a,
+footer .footerLinkText {
+    color: var(--void-muted) !important;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--void-purple-light) !important;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 14px 8px;
+        justify-content: flex-start;
+    }
+
+    .mainContainer.mcContainerStyle {
+        width: calc(100vw - 16px);
+        border-radius: 14px;
+    }
+
+    .mainContainer.mcContainerStyle::before {
+        padding: 21px 16px 18px;
+        font-size: 17px;
+        letter-spacing: 0.12em;
+    }
+
+    .joinSec {
+        padding: 18px 16px 14px !important;
+    }
+
+    .connectedSec {
+        padding: 4px 16px 16px !important;
+    }
+
+    .joinBtnContainer {
+        flex-basis: 100%;
+    }
+
+    .joinContainer {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .joinContainer .flexSpacer {
+        display: none;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 8px 14px !important;
+    }
+}
