@@ -1,0 +1,20 @@
+name: VoidVoiceAddon
+version: 1.0.0
+main: net.voidsmp.voice.VoidVoiceAddon
+api-version: '1.21'
+depend:
+  - SimpleVoice-Geyser
+authors:
+  - Void SMP
+description: Applies the Void SMP theme to the SimpleVoice-Geyser web voice page.
+
+commands:
+  voidvoice:
+    description: Check or reinstall the Void SMP voice website theme.
+    usage: /voidvoice <status|refresh>
+    permission: voidvoice.admin
+
+permissions:
+  voidvoice.admin:
+    description: Allows managing the Void SMP voice website theme.
+    default: op
