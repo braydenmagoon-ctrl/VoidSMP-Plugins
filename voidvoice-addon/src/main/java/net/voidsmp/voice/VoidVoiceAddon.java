@@ -78,7 +78,10 @@ public final class VoidVoiceAddon extends JavaPlugin implements CommandExecutor 
             }
 
             String html = Files.readString(indexFile.toPath(), StandardCharsets.UTF_8);
-            if (html.contains(HTML_MARKER)) {\n                html = html.replace("css/voidvoice.css?v=1.0.0", "css/voidvoice.css?v=1.1.0");\n            }\n            if (!html.contains(HTML_MARKER)) {
+            if (html.contains(HTML_MARKER)) {
+                html = html.replace("css/voidvoice.css?v=1.0.0", "css/voidvoice.css?v=1.1.0");
+            }
+            if (!html.contains(HTML_MARKER)) {
                 File backup = new File(webDirectory, "index.html.voidvoice-backup");
                 if (!backup.exists()) {
                     Files.copy(indexFile.toPath(), backup.toPath());
@@ -89,7 +92,7 @@ public final class VoidVoiceAddon extends JavaPlugin implements CommandExecutor 
 
                 String injection = HTML_MARKER
                         + System.lineSeparator()
-                        + "    <link rel=\"stylesheet\" href=\"css/voidvoice.css?v=1.0.0\">"
+                        + "    <link rel=\"stylesheet\" href=\"css/voidvoice.css?v=1.1.0\">"
                         + System.lineSeparator();
 
                 int headEnd = html.toLowerCase().lastIndexOf("</head>");
