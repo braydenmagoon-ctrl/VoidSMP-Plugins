@@ -1,0 +1,7 @@
+name: ProxcordFree
+version: 1.0.4-voidfix
+main: com.proxcord.free.ProxcordFreePlugin
+api-version: '1.21'
+depend: [DiscordSRV]
+author: VoidSMP
+description: Fixed Discord voice channel routing for Void SMP
