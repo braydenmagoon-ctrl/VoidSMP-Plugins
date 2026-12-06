@@ -1,0 +1,35 @@
+name: VoidAdminTools
+version: 1.0.0
+main: net.voidsmp.admin.VoidAdminTools
+api-version: '1.21'
+authors:
+  - Void SMP
+description: Creator combat-health effects and persistent inventory locking.
+
+commands:
+  creatorhealth:
+    description: Give a player the configured creator combat effects.
+    usage: /creatorhealth [player]
+    aliases: [ophealth]
+    permission: voidadmintools.health
+  freeze:
+    description: Lock a player's inventory and item interactions.
+    usage: /freeze <player>
+    aliases: [invlock]
+    permission: voidadmintools.freeze
+  unfreeze:
+    description: Unlock a player's inventory and item interactions.
+    usage: /unfreeze <player>
+    aliases: [invunlock]
+    permission: voidadmintools.unfreeze
+
+permissions:
+  voidadmintools.health:
+    description: Allows use of /creatorhealth and /ophealth.
+    default: op
+  voidadmintools.freeze:
+    description: Allows locking player inventories. Can be granted without OP.
+    default: op
+  voidadmintools.unfreeze:
+    description: Allows unlocking player inventories. Can be granted without OP.
+    default: op
