@@ -6,9 +6,9 @@
 
     <groupId>net.voidsmp</groupId>
     <artifactId>voidvoice-addon</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <name>VoidVoice Addon</name>
-    <description>Void SMP theme and integration helper for SimpleVoice-Geyser.</description>
+    <description>Void SMP voice website theme, microphone fix, and nickname integration.</description>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
