@@ -172,6 +172,7 @@ export class SvgWebSocket {
                         try {
                             localStorage.setItem("voidvoice.session", data.token);
                             localStorage.setItem("voidvoice.username", String(data.username || this.lastCredentials?.username || ""));
+                            document.getElementById("forgetSessionWrap")?.classList.remove("dev-hidden");
                         } catch (error) {
                             Logger.debug("[WebSession] Could not save browser session.");
                         }
