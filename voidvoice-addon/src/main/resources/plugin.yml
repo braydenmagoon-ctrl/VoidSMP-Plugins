@@ -1,16 +1,19 @@
 name: VoidVoiceAddon
-version: 1.0.0
+version: 1.1.0
 main: net.voidsmp.voice.VoidVoiceAddon
 api-version: '1.21'
 depend:
   - SimpleVoice-Geyser
+softdepend:
+  - Nicked
+  - SimpleNicks
 authors:
   - Void SMP
-description: Applies the Void SMP theme to the SimpleVoice-Geyser web voice page.
+description: Void SMP voice website theme, microphone quality patch, and nickname aliases.
 
 commands:
   voidvoice:
-    description: Check or reinstall the Void SMP voice website theme.
+    description: Check or reinstall the Void SMP voice website and integration.
     usage: /voidvoice <status|refresh>
     permission: voidvoice.admin
 
