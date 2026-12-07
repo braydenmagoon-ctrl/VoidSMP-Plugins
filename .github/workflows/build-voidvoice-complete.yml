@@ -1,0 +1,60 @@
+name: Build Complete Void SMP Voice
+
+on:
+  push:
+    branches: ["voidvoice-auth-audio"]
+    paths:
+      - "simplevoice-geyser/**"
+      - "voidvoice-addon/**"
+      - ".github/workflows/build-voidvoice-complete.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Void SMP build files
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Check out pinned SimpleVoice-Geyser source
+        run: |
+          git clone https://github.com/TheodoreMeyer/SimpleVoice-Geyser.git upstream
+          git -C upstream checkout 2798f7eb0fab2bb71e0aa2e01612d7a4c467ab28
+
+      - name: Apply Void SMP website and saved-login changes
+        run: |
+          cp -a simplevoice-geyser/overlay/. upstream/
+          echo "targetJava=21" >> upstream/gradle.properties
+          chmod +x upstream/gradlew
+
+      - name: Build modified SimpleVoice-Geyser plugin for Java 21
+        working-directory: upstream
+        run: ./gradlew :spigot:shadowJar --no-daemon --stacktrace
+
+      - name: Build VoidVoice nickname and compatibility addon
+        run: mvn -B -f voidvoice-addon/pom.xml clean package
+
+      - name: Stage release JARs
+        run: |
+          mkdir -p release
+          cp upstream/spigot/build/libs/Svg-Spigot-0.1.5.jar release/Void-SimpleVoice-Geyser-0.1.5.jar
+          cp voidvoice-addon/target/VoidVoiceAddon-1.1.0.jar release/VoidVoiceAddon-1.1.0.jar
+          sha256sum release/*.jar > release/SHA256SUMS.txt
+
+      - name: Upload finished Void SMP voice plugins
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoidSMP-Voice-Complete
+          path: release/*
+          if-no-files-found: error
+          retention-days: 30
