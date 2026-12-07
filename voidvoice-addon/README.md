@@ -1,15 +1,16 @@
-# VoidVoice Addon
+# VoidVoice Addon 1.1.0
 
-A small Paper companion plugin that applies the **Void SMP** visual theme to the existing **SimpleVoice-Geyser** web voice page.
+A Paper companion plugin for the Void SMP voice website.
 
-## Important: what this plugin does
+## What it changes
 
-- Installs the Void SMP purple/black theme into SimpleVoice-Geyser's supported web override folder.
-- Keeps the existing SimpleVoice-Geyser page and its working Java/Bedrock audio integration.
-- Adds `/voidvoice status` and `/voidvoice refresh` for checking or reinstalling the theme.
-- Does **not** implement a second voice server or replace SimpleVoice-Geyser.
+- Installs the Void SMP Christmas-season website theme into SimpleVoice-Geyser's web folder.
+- Applies the browser microphone capture fix by disabling browser noise suppression, echo cancellation, and automatic gain control when the installed SVG JavaScript still enables them.
+- Registers a player's current Minecraft name, display name, and player-list name as aliases for their existing SimpleVoice-Geyser account UUID. It refreshes aliases on join and after common `/nick` commands.
+- Keeps SimpleVoice-Geyser responsible for voice authentication, WebSocket connections, and audio routing.
+- Java players continue using the native Simple Voice Chat mod. Bedrock players continue using the website.
 
-SimpleVoice-Geyser continues to handle voice authentication, microphone capture, WebSocket audio, groups, and audio routing. Java players with the Simple Voice Chat mod continue to use that mod. Bedrock players still need to open the voice page in a browser (or use a supported SVG app); the addon cannot remove the browser permission step or add microphone access inside Xbox Minecraft.
+The nickname integration uses reflection against SimpleVoice-Geyser's current in-memory username index. It is version-sensitive, so check the console and test with one nicknamed account before rolling it out to everyone.
 
 ## Requirements
 
@@ -20,49 +21,29 @@ SimpleVoice-Geyser continues to handle voice authentication, microphone capture,
 
 ## Install
 
-1. Download `VoidVoiceAddon-1.0.0.jar` from the GitHub Actions artifact.
-2. Put the JAR in your server's `plugins` folder.
+1. Download the `VoidVoiceAddon-1.1.0` JAR from the GitHub Actions artifact.
+2. Put it in the server's `plugins` folder.
 3. Restart the server. Do not use `/reload`.
 4. Run `/voidvoice status`.
 
-On first start, the addon creates:
+The addon backs up the original website page and, if it needs to change the microphone JavaScript, backs up that file too:
 
 ```
-plugins/SimpleVoice-Geyser/web/css/voidvoice.css
 plugins/SimpleVoice-Geyser/web/index.html.voidvoice-backup
+plugins/SimpleVoice-Geyser/web/js/audio/audio.js.voidvoice-backup
 ```
-
-It adds a stylesheet reference to SimpleVoice-Geyser's `web/index.html`. The original page is backed up before it is changed.
 
 ## Commands
 
-- `/voidvoice status` — shows whether the SVG page and theme are installed, plus the configured web TCP port.
-- `/voidvoice refresh` — rewrites the addon's CSS and makes sure the theme link is present.
+- `/voidvoice status` — reports the website, theme, web TCP port, and integration status.
+- `/voidvoice refresh` — reinstalls the theme and reapplies the microphone fix.
 
 Permission: `voidvoice.admin` (operators by default).
 
-## Ports and HTTPS
+## Ports
 
-The website port is the SimpleVoice-Geyser `server.port` setting and uses **TCP**. The Simple Voice Chat audio port is separate and uses **UDP**. Both must be reachable. For microphone access on remote browsers, serve the website through HTTPS using a reverse proxy/tunnel that points to the actual SimpleVoice-Geyser web TCP port.
+The website uses the SimpleVoice-Geyser `server.port` setting over TCP. The Simple Voice Chat audio port is separate and uses UDP. A website tunnel only exposes the website; it does not tunnel the UDP audio port.
 
-A Cloudflare Quick Tunnel only exposes the web page. It does not tunnel the Simple Voice Chat UDP audio port.
+## Important limitation
 
-## Updating SimpleVoice-Geyser
-
-The addon modifies SimpleVoice-Geyser's local `web/index.html`. The SVG updater therefore treats that file as locally customized and preserves it during updates. To refresh the upstream page after a major SVG update:
-
-1. Stop the server.
-2. Delete `plugins/SimpleVoice-Geyser/web/index.html` (the addon backup remains available).
-3. Start the server. SimpleVoice-Geyser extracts its current bundled page, then VoidVoiceAddon inserts the theme link again.
-
-Do not delete `index.html.voidvoice-backup` unless you no longer need the original pre-theme copy.
-
-## Build locally
-
-From the repository root:
-
-```bash
-mvn -f voidvoice-addon/pom.xml clean package
-```
-
-The output is in `voidvoice-addon/target/VoidVoiceAddon-1.0.0.jar`.
+This addon does not yet implement persistent one-time browser sign-in. That requires a server-issued session token in SimpleVoice-Geyser's WebSocket authentication flow. It does not store player passwords in browser storage.
