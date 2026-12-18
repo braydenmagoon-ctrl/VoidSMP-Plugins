@@ -1,0 +1,9 @@
+event:
+  name: "VOID Event"
+  active: false
+  lobby-world: ""
+  lobby-x: 0.5
+  lobby-y: 80.0
+  lobby-z: 0.5
+  lobby-yaw: 0.0
+  lobby-pitch: 0.0
