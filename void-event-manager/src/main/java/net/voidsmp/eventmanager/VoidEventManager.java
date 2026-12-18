@@ -207,3 +207,4 @@ public final class VoidEventManager extends JavaPlugin implements Listener {
         frozen.clear();
     }
 }
+// Build trigger: VOID Event Manager in-game menu.
