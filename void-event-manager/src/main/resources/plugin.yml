@@ -1,0 +1,15 @@
+name: VoidEventManager
+version: 1.0.0
+main: net.voidsmp.eventmanager.VoidEventManager
+api-version: '1.21'
+description: In-game event control panel for VOID SMP
+author: VOID Productions
+commands:
+  eventmanager:
+    description: Open the VOID Event Manager
+    aliases: [em, voidevents]
+    permission: voideventmanager.admin
+permissions:
+  voideventmanager.admin:
+    description: Access the VOID Event Manager
+    default: op
